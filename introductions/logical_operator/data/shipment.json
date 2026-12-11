@@ -1,0 +1,30 @@
+[
+    {
+        "tracking_id": "SHP001",
+        "customer_name": "John",
+        "destination": "Siem Reap",
+        "weight": 5,
+        "status": "Pending"
+    },
+    {
+        "tracking_id": "SHP002",
+        "customer_name": "David",
+        "destination": "Battambang",
+        "weight": 10,
+        "status": "In Transit"
+    },
+    {
+        "tracking_id": "SHP003",
+        "customer_name": "Mary",
+        "destination": "Kampot",
+        "weight": 3,
+        "status": "Delivered"
+    },
+    {
+        "tracking_id": "234",
+        "customer_name": "a",
+        "destination": "b",
+        "weight": "c",
+        "status": "d"
+    }
+]

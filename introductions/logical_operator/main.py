@@ -1,0 +1,111 @@
+import json
+from pathlib import Path
+
+data_file = Path(__file__).parent/"data"/"shipment.json"
+
+def mainFeature() :
+    print('1. Add New Shipment')
+    print('2. View All Shipments')
+    print('3. Search Shipment')
+    print('4. Update Shipment Status')
+    print('5. Manage Drivers')
+    print('6. Calculate Delivery Cost')
+    print('7. Delete Shipment')
+    print('0. Exit')
+
+def addNewShipment(new_shipment) :
+    # read json file
+    try :
+        with open(data_file, 'r') as file :
+            shipment = json.load(file)
+    except(FileNotFoundError, json.JSONDEcoderError) :
+        shipment = "File is empty"
+    # modify the file
+    shipment.append(new_shipment)
+
+    # Write to file
+    try :
+        with open(data_file, 'w') as file :
+            json.dump(shipment, file, indent = 4)
+        print("file saved successfully!")
+    except(FileNotFoundError, json.JSONDEcoderError) :
+        print("Can not add to file")
+
+def new_data() :
+
+    tracking_id = input("Enter tracking id : ").strip()
+    name = input("Enter customer name : ").strip()
+    destination = input("Enter destinaion : ").strip()
+    weight = input("Enter weight : ").strip()
+    status = input("Enter status : ").strip()
+    print()
+
+    new_shipment = {
+        "tracking_id" : tracking_id,
+        "customer_name" : name,
+        "destination" : destination,
+        "weight" : weight,
+        "status" : status
+    }
+    return new_shipment
+
+def viewAllShipment() :
+
+    with open(data_file, 'r') as file :
+        shipment = json.load(file)
+        for i in shipment :
+            print(f"1.Id : {i['tracking_id']}")
+            print(f"2.Name : {i['customer_name']}")
+            print(f"3.Destination : {i['destination']}")
+            print(f"4.Weight : {i['weight']}")
+            print(f"5.Status : {i['status']}")
+            print()
+
+
+def searchShipment(id) :
+    found = False
+    try : 
+        with open(data_file, 'r') as file :
+            shipment = json.load(file)
+        
+        for i in shipment :
+            if str(i.get("tracking_id")).lower() == id.lower() :
+                print()
+                print("-------Shipment found-----------")
+                print(f"1.Id : {i['tracking_id']}")
+                print(f"2.Name : {i['customer_name']}")
+                print(f"3.Destination : {i['destination']}")
+                print(f"4.Weight : {i['weight']}")
+                print(f"5.Status : {i['status']}")
+                print()
+                found = True
+        if not found :
+            print()
+            print(f"there is no shipment with id : {id}")
+            print()
+    except(FileNotFoundError, json.JSONDEcoderError) :
+        print("File not found")
+
+
+while True :
+    mainFeature()
+    choice = int(input("Enter your choice : "))
+
+    match choice :
+        case 1 :
+            shipment = new_data()
+            # print(type(shipment)) type dict
+            addNewShipment(shipment)
+        case 2 :
+            viewAllShipment()
+        
+        case 3 :
+            id = input("Enter id you want to search : ")
+            searchShipment(id)
+
+    if choice == 0 :
+
+        break
+
+
+
