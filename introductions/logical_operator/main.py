@@ -129,7 +129,29 @@ def updateShipment(id) :
             print(f"there is no shipment with id : {id}")
             print()
 
+def calculate_delivery_cost(distance, weight, delivery_type) :
+    base_fee = 2.00
+    distance_fee = distance * 0.50
+    weight_fee = weight * 0.50
 
+    if delivery_type == "express" :
+        extra_fee = 3.00
+    else :
+        extra_fee = 0.00
+    
+    total_cost = base_fee + distance_fee + weight_fee + extra_fee
+
+    return total_cost
+
+def Delivery_cost() :
+    distance = float(input("Enter distance(km): "))
+    weight = float(input("Enter weight(kg): "))
+    delivery_type = input("Delivery_type(Standard/express): ")
+
+    cost = calculate_delivery_cost(distance, weight, delivery_type)
+
+    print(f"Delivery cost: ${cost:.2f}")
+    
 def inputid() :
     id = input("Enter id you want to search : ")
 
@@ -155,6 +177,8 @@ while True :
             id = inputid()
             updateShipment(id)
 
+        case 5 :
+            Delivery_cost()
     if choice == 0 :
 
         break
