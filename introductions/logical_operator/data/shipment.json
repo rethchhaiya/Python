@@ -21,13 +21,6 @@
         "status": "Delivered"
     },
     {
-        "tracking_id": "234",
-        "customer_name": "a",
-        "destination": "b",
-        "weight": "c",
-        "status": "d"
-    },
-    {
         "tracking_id": "1111",
         "customer_name": "A",
         "destination": "PP",

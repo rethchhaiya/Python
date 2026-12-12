@@ -9,9 +9,8 @@ def mainFeature() :
     print('2. View All Shipments')
     print('3. Search Shipment')
     print('4. Update Shipment Status')
-    print('5. Manage Drivers')
-    print('6. Calculate Delivery Cost')
-    print('7. Delete Shipment')
+    print('5. Calculate Delivery Cost')
+    print('6. Delete Shipment')
     print('0. Exit')
 
 def addNewShipment(new_shipment) :
@@ -143,7 +142,7 @@ def calculate_delivery_cost(distance, weight, delivery_type) :
 
     return total_cost
 
-def Delivery_cost() :
+def delivery_cost() :
     distance = float(input("Enter distance(km): "))
     weight = float(input("Enter weight(kg): "))
     delivery_type = input("Delivery_type(Standard/express): ")
@@ -151,9 +150,32 @@ def Delivery_cost() :
     cost = calculate_delivery_cost(distance, weight, delivery_type)
 
     print(f"Delivery cost: ${cost:.2f}")
+
+def delete_shipment(id) :
+    found = False
+    try :
+        with open(data_file, "r") as file :
+            shipment = json.load(file)
+    except(FileNotFoundError, json.JSONDecodeError) :
+        print("Can not read file")
+        return
     
-def inputid() :
-    id = input("Enter id you want to search : ")
+    for i in shipment :
+        if str(i.get('tracking_id')).lower() == str(id).lower() :
+            shipment.remove(i)
+            found = True
+            break
+    if found : 
+        try :
+            with open(data_file, 'w') as file :
+                json.dump(shipment, file, indent = 4)
+        except OSError :
+            print("Can not save file")
+    else :
+        print(f"Shipment not found with id: {id}")
+
+def inputid(message) :
+    id = input("Enter id you want to " + message + ": ")
 
     return id
 
@@ -174,11 +196,15 @@ while True :
             searchShipment(id)
         
         case 4 :
-            id = inputid()
+            id = inputid("search")
             updateShipment(id)
 
         case 5 :
-            Delivery_cost()
+            delivery_cost()
+
+        case 6 :
+            id = inputid("delete")
+            delete_shipment(id)
     if choice == 0 :
 
         break
