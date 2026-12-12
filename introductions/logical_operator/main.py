@@ -4,6 +4,7 @@ from pathlib import Path
 data_file = Path(__file__).parent/"data"/"shipment.json"
 
 def mainFeature() :
+    print()
     print('1. Add New Shipment')
     print('2. View All Shipments')
     print('3. Search Shipment')
@@ -18,8 +19,9 @@ def addNewShipment(new_shipment) :
     try :
         with open(data_file, 'r') as file :
             shipment = json.load(file)
-    except(FileNotFoundError, json.JSONDEcoderError) :
+    except(FileNotFoundError, json.JSONDecodeError) :
         shipment = "File is empty"
+        return
     # modify the file
     shipment.append(new_shipment)
 
@@ -28,8 +30,9 @@ def addNewShipment(new_shipment) :
         with open(data_file, 'w') as file :
             json.dump(shipment, file, indent = 4)
         print("file saved successfully!")
-    except(FileNotFoundError, json.JSONDEcoderError) :
+    except(FileNotFoundError, json.JSONDecodeError) :
         print("Can not add to file")
+        return
 
 def new_data() :
 
@@ -83,9 +86,54 @@ def searchShipment(id) :
             print()
             print(f"there is no shipment with id : {id}")
             print()
-    except(FileNotFoundError, json.JSONDEcoderError) :
+    except(FileNotFoundError, json.JSONDecodeError) :
         print("File not found")
+        return
 
+def updateShipment(id) :
+    found = False
+    try : 
+        with open(data_file, "r") as file :
+            shipment = json.load(file)
+    except(FileNotFoundError, json.JSONDecodeError) : 
+        print("File not found")
+        return
+
+    for i in shipment : 
+        if str(i.get("tracking_id")).lower() == id.lower() : 
+                print()
+                print("-------Shipment found-----------")
+                print(f"1.Id : {i['tracking_id']}")
+                print(f"2.Name : {i['customer_name']}")
+                print(f"3.Destination : {i['destination']}")
+                print(f"4.Weight : {i['weight']}")
+                print(f"5.Status : {i['status']}")
+                print()
+
+                updated_info = new_data()
+                # i here is a reference of shipment
+                i.update(updated_info)
+                found = True
+                break
+                
+    try :
+        with open(data_file, "w") as file :
+            json.dump(shipment, file, indent = 4)                        
+            print("Saved file successful")
+    except(FileNotFoundError, json.JSONDecodeError) :
+        print("Can not save file")
+        return    
+
+    if not found :
+            print()
+            print(f"there is no shipment with id : {id}")
+            print()
+
+
+def inputid() :
+    id = input("Enter id you want to search : ")
+
+    return id
 
 while True :
     mainFeature()
@@ -100,8 +148,12 @@ while True :
             viewAllShipment()
         
         case 3 :
-            id = input("Enter id you want to search : ")
+            id = inputid()
             searchShipment(id)
+        
+        case 4 :
+            id = inputid()
+            updateShipment(id)
 
     if choice == 0 :
 
