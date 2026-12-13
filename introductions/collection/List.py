@@ -1,5 +1,7 @@
 programming = ['Python', 'C++', 'C#', 'Java']
 
+number = [1, 2, 3, 4, 5]
+
 print(programming[1])
 
 # get the last value
