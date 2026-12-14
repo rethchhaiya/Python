@@ -16,4 +16,4 @@ for word in words:
     else:
         word_count[word] = 1
 
-    print(word_count)
+print(word_count)
