@@ -1,5 +1,7 @@
 sentence = input("Enter sentence: ")
 
+# use to split word
+# example: Hello AI world = Hello, AI, world
 words = sentence.split()
 
 # type as dictionary
