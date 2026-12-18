@@ -1,0 +1,27 @@
+
+from pathlib import Path
+
+file_path = Path(__file__).parent/"file"/"fruit.txt"
+
+def write_to_file(filename, items):
+    try:
+        with open(filename, 'w') as file:
+            for item in items:
+                file.write(item)
+    except FileNotFoundError:
+        print("File not found")
+
+
+def read_from_file(filename):
+    try:
+        with open(filename, 'r') as file:
+            text = file.read()
+            print(text)
+    except FileNotFoundError:
+        print("File not found")
+
+item = "My name is Reth Chhaiya"
+
+write_to_file(file_path, item)
+
+read_from_file(file_path)
