@@ -1,0 +1,31 @@
+passenger_id,name,sex,age,pclass,fare,embarked,survived,age_normalized,fare_normalized,age_zscore
+1,Mr. Owen Harris Braund,0,22.0,3,7.25,S,0,0.357,0.028,-0.42
+2,Mrs. John Bradley Cumings,1,38.0,1,71.2833,C,1,0.643,0.271,0.657
+3,Miss. Laina Heikkinen,1,26.0,3,7.925,S,1,0.429,0.03,-0.151
+4,Mrs. Jacques Heath Futrelle,1,35.0,1,53.1,S,1,0.589,0.202,0.455
+5,Mr. William Henry Allen,0,35.0,3,8.05,S,0,0.589,0.031,0.455
+6,Mr. James Moran,0,28.24,3,8.4583,Q,0,0.469,0.032,-0.0
+7,Mr. Timothy J McCarthy,0,54.0,1,51.8625,S,0,0.929,0.197,1.734
+8,Master. Gosta Leonard Palsson,0,2.0,3,21.075,S,0,0.0,0.08,-1.766
+9,Mrs. Oscar W Johnson,1,27.0,3,11.1333,S,1,0.446,0.042,-0.083
+10,Mrs. Nicholas Nasser,1,14.0,2,30.0708,C,1,0.214,0.114,-0.958
+11,Miss. Marguerite Rut Sandstrom,1,4.0,3,16.7,S,1,0.036,0.063,-1.631
+12,Miss. Elizabeth Bonnell,1,58.0,1,26.55,S,1,1.0,0.101,2.003
+13,Mr. William Henry Saundercock,0,20.0,3,8.05,S,0,0.321,0.031,-0.555
+14,Mr. Anders Johan Andersson,0,39.0,3,31.275,S,0,0.661,0.119,0.724
+15,Miss. Hulda Amanda Adolfina Vestrom,1,14.0,3,7.8542,S,0,0.214,0.03,-0.958
+16,Mrs. Mary D Kingcome Hewlett,1,55.0,1,16.0,S,1,0.946,0.061,1.801
+17,Master. Eugene Rice,0,2.0,3,29.125,S,0,0.0,0.111,-1.766
+18,Mr. Charles Duane Williams,0,51.0,1,26.55,S,0,0.875,0.101,1.532
+19,Mrs. Julius Vander Planke,1,31.0,3,18.0,S,1,0.518,0.068,0.186
+20,Miss. Fatima Masselmani,1,28.24,3,7.75,Q,1,0.469,0.029,-0.0
+21,Mrs. Martin Rothschild,1,54.0,1,59.4,C,1,0.929,0.226,1.734
+22,Mr. Farred Chehab Emir,0,28.24,3,7.25,C,0,0.469,0.028,-0.0
+23,Mr. Charles Alexander Fortune,0,19.0,3,263.0,S,1,0.304,1.0,-0.622
+24,Miss. Ruth Taussig,1,18.0,2,13.0,S,1,0.286,0.049,-0.689
+25,Miss. Julie Rachel Christy,1,25.0,2,13.0,S,1,0.411,0.049,-0.218
+26,Mr. William Cahoone Johnson Jr,0,19.0,3,0.0,S,0,0.304,0.0,-0.622
+27,Mr. Vasil Nenkoff,0,28.24,3,7.8958,S,0,0.469,0.03,-0.0
+28,Mr. Joseph Charles Nicholls,0,19.0,3,8.05,S,0,0.304,0.031,-0.622
+29,Mr. August Edvard Andersson,0,25.0,3,7.7958,S,0,0.411,0.03,-0.218
+30,Miss. Ellen Robins,1,28.24,2,23.0,S,1,0.469,0.087,-0.0
