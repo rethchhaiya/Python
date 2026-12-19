@@ -1,0 +1,2 @@
+Python file handling practice.
+Copy this text to another file.
