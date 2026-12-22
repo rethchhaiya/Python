@@ -1,0 +1,1 @@
+When writing a repeating code use function

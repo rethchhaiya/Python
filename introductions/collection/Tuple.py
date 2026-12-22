@@ -6,5 +6,7 @@ word = ("hello", "world")
 
 print(cordinate)
 
+print(type(word))
+
 # error
 # print(word(1))

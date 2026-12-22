@@ -6,7 +6,7 @@ file_path = Path(__file__).parent/"file"/"fruit.txt"
 def write_to_file(filename, items):
     try:
         with open(filename, 'w') as file:
-            for item in items:
+            for item in items:  # noqa: FURB122
                 file.write(item + '\n')
     except FileNotFoundError:
         print("File not found")
